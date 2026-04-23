@@ -29,13 +29,31 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      - name: Run Tests
+      - name: Run Unit Tests
+        run: npm run test:unit
+
+      - name: Run Web/Integration Tests
+        run: npm run test:web
+
+      - name: Run All Tests with Coverage
         run: npm test
 
-      - name: Build Docker images
+      - name: Build Docker image
         run: |
           docker build -t printalexis/mon-service:1 -f Dockerfile .
+        continue-on-error: true
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v5
+        if: always()
+        continue-on-error: true
+        with:
+          files: ./coverage/lcov.info
+          flags: unittests
+          name: mon-service-coverage
+          fail_ci_if_error: false
+          verbose: true
 
 

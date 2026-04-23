@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Tests passed\""
+    "test": "jest --coverage",
+    "test:unit": "jest tests/unit --no-coverage",
+    "test:web": "jest tests/web --forceExit --no-coverage",
+    "test:watch": "jest --watch",
+    "start": "node index.js"
   },
   "keywords": [],
   "author": "",
@@ -11,5 +15,10 @@
   "description": "",
   "dependencies": {
     "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3"
   }
 }
+
